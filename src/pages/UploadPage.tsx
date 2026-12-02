@@ -43,6 +43,7 @@ export default function UploadPage() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   if (!isLoggedIn) {
     return (
@@ -95,7 +96,8 @@ export default function UploadPage() {
     setThumbnailPreview(URL.createObjectURL(file));
   };
 
-  const handleSubmit = async (e: FormEvent) => {
+  // 업로드 버튼 -> 입력값 검증 -> 확인 모달(Figma 176:236) -> 확인 시 실제 업로드
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setError(null);
 
@@ -108,6 +110,13 @@ export default function UploadPage() {
       setError("http 또는 https로 시작하는 올바른 웹 링크를 입력해주세요.");
       return;
     }
+    setConfirmOpen(true);
+  };
+
+  const doUpload = async () => {
+    setConfirmOpen(false);
+    if (!program || !category) return;
+    const normalizedWebLink = mediaType === "link" ? normalizeWebLink(webLink) : undefined;
     setSubmitting(true);
     try {
       const thumbnailUrl =
@@ -401,6 +410,23 @@ export default function UploadPage() {
           </button>
         </section>
       </form>
+
+      {confirmOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
+          <div className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-strong">
+            <p className="text-sm leading-relaxed md:text-base">
+              프로젝트 업로드 시, 관리자 확인 후 업로드 또는 반려될 수 있습니다.
+            </p>
+            <button
+              type="button"
+              onClick={doUpload}
+              className="mt-6 rounded-xl bg-palette-accent px-10 py-3 text-sm font-semibold text-white shadow-strong md:text-base"
+            >
+              확인
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

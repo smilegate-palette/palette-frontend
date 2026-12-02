@@ -106,3 +106,22 @@ export async function socialLogin(
   };
 }
 
+
+// 2026.12 회원 정보 수정/탈퇴 (Swagger: PATCH/DELETE /api/user/{user_id}, 요청 본문은 UserSignupRequest).
+// 바꿀 값만 보냄. 서버가 일부 필드만 받아주는지는 실제 테스트 필요.
+export interface UserUpdatePayload {
+  username?: string;
+  email?: string;
+  password?: string;
+}
+
+export async function updateUser(userId: string, payload: UserUpdatePayload): Promise<void> {
+  await apiFetch<void>(`/api/user/${encodeURIComponent(userId)}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function deleteUser(userId: string): Promise<void> {
+  await apiFetch<void>(`/api/user/${encodeURIComponent(userId)}`, { method: "DELETE" });
+}

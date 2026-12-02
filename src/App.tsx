@@ -9,6 +9,7 @@ import OffTheRecordPage from "@/pages/OffTheRecordPage";
 import LoginPage from "@/pages/LoginPage";
 import SignupPage from "@/pages/SignupPage";
 import SocialCallbackPage from "@/pages/SocialCallbackPage";
+import MyPage from "@/pages/MyPage";
 import AdminPage from "@/pages/AdminPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="login" element={<LoginPage />} />
         <Route path="signup" element={<SignupPage />} />
         <Route path="auth/callback/:provider" element={<SocialCallbackPage />} />
+        <Route path="mypage" element={<MyPage />} />
         <Route path="admin" element={<AdminPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

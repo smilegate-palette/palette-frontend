@@ -111,7 +111,9 @@ export default function Header() {
             </Link>
           )}
           {isLoggedIn && email && (
-            <span className="hidden text-sm text-palette-muted sm:inline">{email}</span>
+            <Link to="/mypage" className="hidden text-sm text-palette-muted hover:text-black sm:inline">
+              {email}
+            </Link>
           )}
           <button
             onClick={handleAuthClick}
@@ -180,6 +182,15 @@ export default function Header() {
                 className="border-b border-palette-border px-4 py-4 text-base font-medium text-black"
               >
                 관리자
+              </Link>
+            )}
+            {isLoggedIn && (
+              <Link
+                to="/mypage"
+                onClick={() => setMenuOpen(false)}
+                className="border-b border-palette-border px-4 py-4 text-base font-medium text-black"
+              >
+                회원 정보
               </Link>
             )}
             {isLoggedIn && (
