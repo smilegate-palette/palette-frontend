@@ -116,7 +116,8 @@
         "period": "1day",
         "subtitle": "원데이 청소년 창의 ·창작 페스티벌",
         "description": "청소년 대상의 원데이 창의 워크숍. 대화형/생성형 AI를 활용해 나만의 콘텐츠를 완성합니다.",
-        "hasProjects": false
+        "hasProjects": false,
+        "storyUrl": "https://www.heemangstudio.org/community/storyView/523"
       },
       {
         "name": "아하! 팔레트",
@@ -124,7 +125,8 @@
         "period": "4-8주",
         "subtitle": "어린이 AI & Hands-On 창의 프로그램",
         "description": "모바일 창의학습 App. '아하오호'의 AI 가이드에 따라 아동의 흥미를 탐색하고 창의 활동을 경험합니다.",
-        "hasProjects": false
+        "hasProjects": false,
+        "storyUrl": "https://www.heemangstudio.org/community/storyView/525"
       },
       {
         "name": "팔레트 어드벤처",
@@ -132,8 +134,9 @@
         "period": "6주",
         "subtitle": "AI 창작 프로젝트",
         "description": "다양한 주제와 관심사를 기반으로 생성형 AI를 활용해 하나의 게임으로 구현합니다.",
-        "filter": "팔레트 플레이어",
-        "hasProjects": true
+        "filter": "팔레트 어드벤처",
+        "hasProjects": true,
+        "storyUrl": ""
       },
       {
         "name": "팔레트 창의워크숍",
@@ -142,7 +145,8 @@
         "subtitle": "청소년 AI 기반 자율 창작 프로그램",
         "description": "청년 멘토 Hope Creator와 기관 또래들이 한 팀이 되어 관심사가 반영된 창작 프로젝트를 만들고 공유합니다.",
         "filter": "팔레트 창의워크숍",
-        "hasProjects": true
+        "hasProjects": true,
+        "storyUrl": "https://www.heemangstudio.org/community/storyView/550"
       },
       {
         "name": "팔레트 유스파티",
@@ -151,7 +155,8 @@
         "subtitle": "청소년 자율 창작 동아리",
         "description": "지역아동센터 아동청소년들이 자발적으로 팀을 이루어 창작 프로젝트를 설계하고 실행합니다.",
         "filter": "팔레트 유스파티",
-        "hasProjects": true
+        "hasProjects": true,
+        "storyUrl": "https://www.heemangstudio.org/community/storyView/462"
       },
       {
         "name": "드림 부스터 캠프",
@@ -160,7 +165,8 @@
         "subtitle": "청소년 디지털 ·AI 창작 캠프",
         "description": "멘토와 청소년들이 함께 관심사 기반의 창작 프로젝트를 단기간에 완성하는 몰입형 창작 캠프입니다.",
         "filter": "드림 부스터 캠프",
-        "hasProjects": true
+        "hasProjects": true,
+        "storyUrl": "https://www.heemangstudio.org/community/storyView/623"
       }
     ],
     "bigStats": [

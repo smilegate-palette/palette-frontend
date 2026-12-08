@@ -10,7 +10,7 @@ function normalizeProgram(value: unknown): Project["program"] {
   const name = String(value ?? "").replace(/\s/g, "");
   if (name.includes("창의워크숍")) return "팔레트 창의워크숍";
   if (name.includes("유스파티")) return "팔레트 유스파티";
-  if (name.includes("플레이어") || name.includes("어드벤처")) return "팔레트 플레이어";
+  if (name.includes("플레이어") || name.includes("어드벤처")) return "팔레트 어드벤처";
   if (name.includes("부스터")) return "드림 부스터 캠프";
   if (name === "기타") return "기타";
   return "기타";

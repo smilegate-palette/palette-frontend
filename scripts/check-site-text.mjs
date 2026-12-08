@@ -86,6 +86,10 @@ else {
     imageOk(c?.image, `${p}.image`);
     if (typeof c?.hasProjects !== "boolean") err(`${p}.hasProjects`, "true 또는 false(따옴표 없음)여야 합니다.");
     if (c?.filter !== undefined) str(c.filter, `${p}.filter`);
+    if (c?.storyUrl !== undefined) {
+      str(c.storyUrl, `${p}.storyUrl`);
+      if (typeof c.storyUrl === "string" && c.storyUrl && !/^https?:\/\//.test(c.storyUrl)) err(`${p}.storyUrl`, "http:// 또는 https:// 로 시작해야 합니다. (링크가 없으면 \"\"로 비워두세요)");
+    }
   });
   [["bigStats", ["label", "unit", "note", "icon", "bg", "border"]], ["smallStats", ["unit", "label", "icon"]]].forEach(([name, keys]) => {
     arr(about[name], `about.${name}`, 1).forEach((c, i) => {

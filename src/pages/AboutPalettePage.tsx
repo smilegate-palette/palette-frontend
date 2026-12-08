@@ -46,6 +46,7 @@ interface Program {
   subtitle: string;
   description: string;
   filter?: string; // '창작 프로젝트 보기'를 눌렀을 때 PROJECT 목록에 걸 프로그램 값(서버 program_name)
+  storyUrl?: string; // 'Story 보기' 이동 주소(희망스튜디오 스토리). 비어 있으면 버튼이 비활성(준비중)
   hasProjects: boolean; // 시안: 아하!/드림 온 페스타는 'Story 보기'만, 나머지는 '창작 프로젝트 보기'도 있음
 }
 
@@ -301,7 +302,7 @@ export default function AboutPalettePage() {
                 <p className="mt-1 text-[6px] leading-snug text-palette-muted md:mt-2 md:text-sm md:leading-relaxed">
                   {program.description}
                 </p>
-                {/* 창작 프로젝트 보기 → PROJECT 목록(해당 프로그램으로 필터). Story 보기는 이동할 대상이 아직 정해지지 않아 연결 전이에요 */}
+                {/* 창작 프로젝트 보기 → PROJECT 목록(해당 프로그램으로 필터). Story 보기는 siteText.json의 storyUrl(희망스튜디오 스토리)로 새 탭 이동, 값이 없으면 비활성 */}
                 <div className="mt-1.5 flex flex-wrap gap-1 md:mt-4 md:gap-2">
                   {program.hasProjects && (
                     <Link
@@ -311,13 +312,25 @@ export default function AboutPalettePage() {
                       창작 프로젝트 보기
                     </Link>
                   )}
-                  <button
-                    type="button"
-                    disabled
-                    className="rounded-full border border-[#ffd400] bg-white px-1.5 py-0.5 text-[6px] font-semibold text-[#c9a400] md:px-3 md:py-1 md:text-xs"
-                  >
-                    Story 보기
-                  </button>
+                  {program.storyUrl ? (
+                    <a
+                      href={program.storyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full border border-[#ffd400] bg-white px-1.5 py-0.5 text-[6px] font-semibold text-[#c9a400] hover:bg-[#fffced] md:px-3 md:py-1 md:text-xs"
+                    >
+                      Story 보기
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled
+                      title="관련 스토리가 곧 업로드될 예정이에요"
+                      className="rounded-full border border-[#ffd400] bg-white px-1.5 py-0.5 text-[6px] font-semibold text-[#c9a400] opacity-60 md:px-3 md:py-1 md:text-xs"
+                    >
+                      Story 보기
+                    </button>
+                  )}
                 </div>
               </div>
             </li>
