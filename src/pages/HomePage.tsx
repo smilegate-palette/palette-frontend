@@ -1,3 +1,4 @@
+import siteText from "@/content/siteText.json";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import HeroSlider from "@/components/home/HeroSlider";
@@ -72,11 +73,11 @@ export default function HomePage() {
           ? "absolute inset-0 z-10 flex flex-col justify-center gap-3 px-4 text-white md:gap-4 md:px-[5.14vw]"
           : "flex flex-col gap-3 md:gap-4"}>
           <p className={`text-xs font-medium uppercase tracking-widest md:text-sm ${homeBanner ? "text-white/90" : "text-palette-muted"}`}>
-            PALETTE YOUTH CREATIVE PLATFORM
+            {siteText.home.eyebrow}
           </p>
-          <h1 className="text-xl font-bold md:text-4xl">나다운 크리에이터로 자라는 곳</h1>
+          <h1 className="text-xl font-bold md:text-4xl">{siteText.home.title}</h1>
           <p className="max-w-xl text-sm md:text-base">
-            지역아동센터 아동·청소년 창작자들의 프로젝트 아카이빙 + 크리에이터 커뮤니티
+            {siteText.home.subtitle}
           </p>
           <div className="mt-2 flex items-center gap-3 md:gap-4">
             <Link

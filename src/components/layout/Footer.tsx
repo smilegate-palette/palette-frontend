@@ -1,3 +1,4 @@
+import siteText from "@/content/siteText.json";
 import { useState } from "react";
 
 // Figma 푸터 시안 기준 (데스크탑 136:944 / 모바일 138:23 / 풀스크린 138:10):
@@ -13,7 +14,7 @@ import { useState } from "react";
 // - 스마일게이트 로고 파일이 아직 없어서 임시로 텍스트 워드마크로 표시해요.
 //   public/images/smilegate-logo.png 를 넣으면 이미지로 바뀌어요.
 // - 희망스튜디오 링크: 스마일게이트 소셜임팩트 공식 사이트의 Family Site 목록에 있는 주소(https://www.heemangstudio.org)예요. 새 탭으로 열려요.
-const FAMILY_SITES: { name: string; url: string }[] = [{ name: "희망스튜디오", url: "https://www.heemangstudio.org" }];
+const FAMILY_SITES: { name: string; url: string }[] = siteText.footer.familySites;
 
 export default function Footer() {
   const [open, setOpen] = useState(false);

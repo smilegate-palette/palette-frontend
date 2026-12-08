@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import siteText from "@/content/siteText.json";
 
 // Figma 실제 시안 반영 (node 109:2, "ABOUT PALETTE", 1440px 데스크탑 전용 - 모바일/풀스크린 시안은 아직 안 나왔어요).
 // 구조: 히어로(소개 문구 + 일러스트) + "팔레트가 만드는 창의환경" 4개 카테고리 탭 섹션.
@@ -31,103 +32,7 @@ interface Category {
   details: CategoryDetail[];
 }
 
-const CATEGORIES: Category[] = [
-  {
-    key: "content",
-    label: "창의 콘텐츠",
-    summary: "관심사를 발견하고 창작으로\n표현하는 경험",
-    color: "#ffd400",
-    bg: "#fffced",
-    icon: "🎨",
-    details: [
-      {
-        title: "Experience",
-        image: "/images/about/experience.png",
-        description: "다양한 창작 활동을 경험하며 자신의 관심사를 탐색합니다",
-      },
-      {
-        title: "Self-project",
-        image: "/images/about/self-project.png",
-        description: "또래 창작자들과 팀을 이루어 각자의 관심사를 담은 프로젝트를 기획하고 실행합니다",
-      },
-      {
-        title: "Motivation & Culture",
-        image: "/images/about/motivation-culture.png",
-        description:
-          "프로젝트를 다른 기관 창작자들과 공유하고 피드백을 나누며, 함께 성장하는 창작 문화를 만들어갑니다",
-      },
-    ],
-  },
-  {
-    key: "community",
-    label: "커뮤니티",
-    summary: "또래 창작자와 함께 만나고\n성장하는 관계",
-    color: "#ff3c00",
-    bg: "#fff6f3",
-    icon: "👥",
-    details: [
-      {
-        title: "Open Studio",
-        image: "/images/about/open-studio.png",
-        description:
-          "서로 다른 프로젝트를 진행하는 창작자들이 만나 각자의 프로토타입을 소개하고, 또래 창작자 관점에서 피드백을 나눕니다",
-      },
-      {
-        title: "Palette Festa",
-        image: "/images/about/palette-festa.png",
-        description: "완성된 프로젝트를 전시하고 발표하며, 유저와 직접 교류합니다",
-      },
-    ],
-  },
-  {
-    key: "helper",
-    label: "조력자",
-    summary: "탐색과 창작의 과정을 함께하는\n멘토·교사·전문가",
-    color: "#20b958",
-    bg: "#f5fff9",
-    icon: "🧑‍🏫",
-    details: [
-      {
-        role: "청년 창작 멘토",
-        title: "Hope Creator",
-        image: "/images/about/hope-creator.png",
-        description: "지역 청년이 아이들의 멘토가 되어 관심사 탐색과 창작의 전 과정을 조력합니다",
-      },
-      {
-        role: "기관 돌봄 교사",
-        title: "Palette Bridge",
-        image: "/images/about/palette-bridge.png",
-        description: "창의 창작 활동을 위한 현장을 조성하고 아이들을 지원합니다",
-      },
-      {
-        role: "전문가 창작 멘토",
-        title: "Palette Meister",
-        image: "/images/about/palette-meister.png",
-        description: "전문가가 가진 경험과 역량을 기반으로 창작 멘토링을 지원합니다",
-      },
-    ],
-  },
-  {
-    key: "partnership",
-    label: "파트너십",
-    summary: "창의 환경 조성에 대한 공감을\n기반으로 함께 참여하는 파트너",
-    color: "#1ba2ea",
-    bg: "#ecf9ff",
-    icon: "🤝",
-    details: [
-      {
-        title: "방과 후 돌봄시설",
-        image: "/images/about/partner-care.png",
-        description: "기관 현장에서 지속 가능한 창의환경을 직접 조성합니다",
-      },
-      {
-        title: "공공·기업",
-        image: "/images/about/partner-public.png",
-        description: "더 많은 지역의 아이들이 창의 환경을 경험할 수 있도록 확산에 동행합니다",
-      },
-    ],
-  },
-];
+const CATEGORIES: Category[] = siteText.about.categories as Category[];
 
 // ---- 2026.10 시안 추가분: 팔레트 프로그램 / IMPACT / 성장 지표 + 후기 ----
 // 디자이너 메모: "모든 수치/참여자 후기는 관리자 페이지에서 수정 가능하도록 개발 필요".
@@ -144,89 +49,16 @@ interface Program {
   hasProjects: boolean; // 시안: 아하!/드림 온 페스타는 'Story 보기'만, 나머지는 '창작 프로젝트 보기'도 있음
 }
 
-const PROGRAMS: Program[] = [
-  {
-    name: "드림 온 페스타",
-    image: "/images/about/program-dream-on.png",
-    period: "1day",
-    subtitle: "원데이 청소년 창의 ·창작 페스티벌",
-    description:
-      "청소년 대상의 원데이 창의 워크숍. 대화형/생성형 AI를 활용해 나만의 콘텐츠를 완성합니다.",
-    hasProjects: false,
-  },
-  {
-    name: "아하! 팔레트",
-    image: "/images/about/program-aha.png",
-    period: "4-8주",
-    subtitle: "어린이 AI & Hands-On 창의 프로그램",
-    description:
-      "모바일 창의학습 App. '아하오호'의 AI 가이드에 따라 아동의 흥미를 탐색하고 창의 활동을 경험합니다.",
-    hasProjects: false,
-  },
-  {
-    name: "팔레트 어드벤처",
-    image: "/images/about/program-player.png",
-    period: "6주",
-    subtitle: "AI 창작 프로젝트",
-    description: "다양한 주제와 관심사를 기반으로 생성형 AI를 활용해 하나의 게임으로 구현합니다.",
-    filter: "팔레트 플레이어",
-    hasProjects: true,
-  },
-  {
-    name: "팔레트 창의워크숍",
-    image: "/images/about/program-workshop.png",
-    period: "6개월",
-    subtitle: "청소년 AI 기반 자율 창작 프로그램",
-    description:
-      "청년 멘토 Hope Creator와 기관 또래들이 한 팀이 되어 관심사가 반영된 창작 프로젝트를 만들고 공유합니다.",
-    filter: "팔레트 창의워크숍",
-    hasProjects: true,
-  },
-  {
-    name: "팔레트 유스파티",
-    image: "/images/about/program-youthparty.png",
-    period: "4개월",
-    subtitle: "청소년 자율 창작 동아리",
-    description: "지역아동센터 아동청소년들이 자발적으로 팀을 이루어 창작 프로젝트를 설계하고 실행합니다.",
-    filter: "팔레트 유스파티",
-    hasProjects: true,
-  },
-  {
-    name: "드림 부스터 캠프",
-    image: "/images/about/program-booster.png",
-    period: "2-5일",
-    subtitle: "청소년 디지털 ·AI 창작 캠프",
-    description:
-      "멘토와 청소년들이 함께 관심사 기반의 창작 프로젝트를 단기간에 완성하는 몰입형 창작 캠프입니다.",
-    filter: "드림 부스터 캠프",
-    hasProjects: true,
-  },
-];
+const PROGRAMS: Program[] = siteText.about.programs as Program[];
 
 // 2026.10 IMPACT 개편 시안 반영: 큰 카드 2개 + 작은 지표 4개 + 색 카드 성장 지표. 숫자는 화면에 보일 때 카운트업.
-const BIG_STATS = [
-  { label: "참여 아동", value: 14230, unit: "명", note: "(연 인원)", icon: "/images/about/icon-children.png", bg: "linear-gradient(135deg,#ffc58f,#ff9f6b)", border: "#ff9f6b" },
-  { label: "창작 프로젝트", value: 219, unit: "개", note: "", icon: "/images/about/icon-projects.png", bg: "#fff1c4", border: "#ffd400" },
-];
+const BIG_STATS = siteText.about.bigStats;
 
-const SMALL_STATS = [
-  { icon: "/images/about/icon-regions.png", value: 15, unit: "개 지역", label: "확산 지역" },
-  { icon: "/images/about/icon-institutions.png", value: 128, unit: "개", label: "참여 기관 수" },
-  { icon: "/images/about/icon-supporters.png", value: 5334, unit: "명", label: "참여 조력자(연 인원)" },
-  { icon: "/images/about/icon-time.png", value: 46781, unit: "h", label: "참여 시간" },
-];
+const SMALL_STATS = siteText.about.smallStats;
 
-const CHILD_GROWTH = [
-  { icon: "/images/about/icon-confidence.png", label: "자신감", value: 4.85, bg: "#e6f6e6" },
-  { icon: "/images/about/icon-expression.png", label: "자기표현력", value: 4.74, bg: "#fff1c4" },
-  { icon: "/images/about/icon-collaboration.png", label: "협업 역량", value: 4.62, bg: "#efe6fb" },
-];
+const CHILD_GROWTH = siteText.about.childGrowth;
 
-const MENTOR_GROWTH = [
-  { icon: "🧠", label: "문제해결역량", value: 4.85, bg: "#e6f6e6" },
-  { icon: "💬", label: "소통·협업역량", value: 4.85, bg: "#fff1c4" },
-  { icon: "🌟", label: "리더십", value: 4.8, bg: "#efe6fb" },
-];
+const MENTOR_GROWTH = siteText.about.mentorGrowth;
 
 // 경로(/images/...)면 이미지로, 아니면 이모지 텍스트로 표시
 function Icon({ src, className }: { src: string; className: string }) {
@@ -281,23 +113,9 @@ function CountUp({ value, decimals = 0, duration = 1400 }: { value: number; deci
   return <span ref={ref}>{text}</span>;
 }
 
-const CHILD_REVIEWS = [
-  {
-    text: "제가 학교에서 혼자 그림을 그릴 땐 그냥 낙서 같았어요. 하지만 이번에는 친구들과 함께 만화를 만들면서 진짜 작가가 된 기분이었어요. 전시를 통해 사람들에게 보여주는 것도 처음이라 떨렸지만, 다들 관심을 가져주셔서 뿌듯했어요. 이번 팔레트를 통해 팀워크도 배우고 창작의 즐거움도 알게 되었어요.",
-    author: "(시흥)푸른지역아동센터 참여 아동",
-  },
-  {
-    text: "이번에 작품을 만들면서 영상 편집을 처음 배웠어요. 처음엔 낯설었지만, 직접 결과물을 보니까 너무 뿌듯했어요. 특히 친구들이 제 작품을 보고 칭찬해줄 때 정말 기분이 좋았어요! 이제 다른 창작 프로젝트에도 도전해 보고 싶어요.",
-    author: "(성남)도담분당동지역아동센터 참여 아동",
-  },
-];
+const CHILD_REVIEWS = siteText.about.childReviews;
 
-const MENTOR_REVIEWS = [
-  {
-    text: "처음에는 자신을 표현하는 것에 낯설어하던 아이들이 점차 친구들과 소통하며 아이디어를 확장해 나가고 긴 시간에 걸쳐 하나의 작품을 완성해냈습니다. 특히 팔레트 페스타에서 다른 팀의 창작물을 직접 체험해보며 다음에는 무엇을 만들어볼지 이야기하며 기대감을 보이는 등 창작에 깊이 몰입한 모습을 보며 멘토로서 큰 보람을 느꼈습니다.",
-    author: "Hope Creator 6기 참여 멘토",
-  },
-];
+const MENTOR_REVIEWS = siteText.about.mentorReviews;
 
 function GrowthRow({ items }: { items: { icon: string; label: string; value: number; bg: string }[] }) {
   return (
