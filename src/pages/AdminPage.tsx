@@ -896,22 +896,22 @@ export default function AdminPage() {
                         onClick={async () => {
                           if (!userId) return;
                           if (!comment.projectId || !comment.id) {
-                            setError("이 댓글의 프로젝트/댓글 ID를 서버 응답에서 찾지 못해 처리할 수 없어요. 개발자에게 알려주세요.");
+                            setError("이 댓글의 프로젝트/댓글 ID를 서버 응답에서 찾지 못해 삭제할 수 없어요. 개발자에게 알려주세요.");
                             return;
                           }
-                          if (!window.confirm("이 댓글을 비공개 처리할까요? (서버에 숨김 기능이 없어 현재는 삭제로 처리돼요)")) return;
+                          if (!window.confirm("이 댓글을 삭제할까요? 삭제하면 되돌릴 수 없어요.")) return;
                           try {
                             await deleteAdminComment(userId, comment.projectId, comment.id);
                             setComments((prev) => (prev ?? []).filter((item) => item.id !== comment.id));
-                            window.alert("댓글이 처리됐어요.");
+                            window.alert("댓글이 삭제됐어요.");
                           } catch (err) {
                             const status = err instanceof ApiError ? ` (오류 ${err.status})` : "";
-                            setError(`댓글 처리에 실패했어요${status}. 서버에서 거부했을 수 있어요.`);
+                            setError(`댓글 삭제에 실패했어요${status}. 서버에서 거부했을 수 있어요.`);
                           }
                         }}
                         className="rounded-full border border-palette-border px-2.5 py-1 text-[11px] text-palette-muted hover:border-palette-accent hover:text-palette-accent"
                       >
-                        비공개
+                        삭제
                       </button>
                     </td>
                   </tr>
