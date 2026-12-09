@@ -472,3 +472,22 @@ export async function saveCurationOrder(userId: string, projectIds: number[]): P
     body: JSON.stringify({ section_id: 1, projectIds }),
   });
 }
+
+// 스토리 전용 썸네일 업로드 (POST /api/admin/story/thumbnail, multipart "file").
+// 프로젝트용(/api/project/thumbnail)과 요청 형식은 같고, 백엔드 답변에 따라 스토리는 이 전용 API를 사용함.
+export async function uploadStoryThumbnail(file: File): Promise<string> {
+  const validationError = validateThumbnailFile(file);
+  if (validationError) throw new Error(validationError);
+
+  const formData = new FormData();
+  formData.append("file", file);
+  const res = await apiFetch<Record<string, unknown>>("/api/admin/story/thumbnail", {
+    method: "POST",
+    body: formData,
+  });
+  const url = res.url ?? res.thumbnail_url ?? res.thumbnailUrl;
+  if (typeof url !== "string" || !url) {
+    throw new Error("썸네일 업로드 응답에서 이미지 주소를 찾지 못했어요. 개발자에게 알려주세요.");
+  }
+  return url;
+}

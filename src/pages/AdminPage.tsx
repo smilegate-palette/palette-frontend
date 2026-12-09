@@ -27,8 +27,9 @@ import {
   getCuration,
   saveCurationSection,
   deleteCurationSection,
+  uploadStoryThumbnail,
 } from "@/lib/api/admin";
-import { getProjectsFromApi, uploadProjectThumbnail, validateThumbnailFile } from "@/lib/api/projects";
+import { getProjectsFromApi, validateThumbnailFile } from "@/lib/api/projects";
 import { Comment } from "@/lib/types/comment";
 import { ApiError } from "@/lib/api/client";
 import { Project, ProjectType, ProgramType, PROJECT_TYPES, PROGRAM_OPTIONS_ALL } from "@/lib/types/project";
@@ -450,7 +451,7 @@ export default function AdminPage() {
     setStoryError(null);
     try {
       const thumbnailUrl = storyThumbnailFile
-        ? await uploadProjectThumbnail(storyThumbnailFile)
+        ? await uploadStoryThumbnail(storyThumbnailFile)
         : storyThumbnailPreview || undefined;
       const payload = {
         title: storyTitle.trim(),
