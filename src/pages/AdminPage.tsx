@@ -62,6 +62,7 @@ export default function AdminPage() {
   const [projects, setProjects] = useState<Project[] | null>(null); // null = 로딩중
   const [totalProjectCount, setTotalProjectCount] = useState(0);
   const [comments, setComments] = useState<Comment[] | null>(null);
+  const [showAllComments, setShowAllComments] = useState(false);
   const [stories, setStories] = useState<AdminStory[]>([]);
   const [storyTitle, setStoryTitle] = useState("");
   const [storyUsername, setStoryUsername] = useState("");
@@ -187,7 +188,13 @@ export default function AdminPage() {
         });
       });
       getAdminComments(userId, projectIdsByTitle)
-        .then(setComments)
+        .then((loadedComments) => {
+          setComments(
+            loadedComments.sort(
+              (a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)
+            )
+          );
+        })
         .catch(() => {
           setComments([]);
           setError("댓글 목록을 불러오지 못했어요.");
@@ -886,7 +893,7 @@ export default function AdminPage() {
                 </tr>
               </thead>
               <tbody>
-                {comments.map((comment) => (
+                {(showAllComments ? comments : comments.slice(0, 10)).map((comment) => (
                   <tr key={comment.id} className="border-t border-palette-border">
                     <td className="truncate px-3 py-3 md:px-4">{comment.content}</td>
                     <td className="truncate px-3 py-3 md:px-4">{comment.authorName}</td>
@@ -919,6 +926,15 @@ export default function AdminPage() {
                 ))}
               </tbody>
             </table>
+            {comments.length > 10 && (
+              <button
+                type="button"
+                onClick={() => setShowAllComments((current) => !current)}
+                className="w-full border-t border-palette-border px-4 py-3 text-sm font-semibold text-palette-accent hover:bg-palette-section"
+              >
+                {showAllComments ? "최근 10개만 보기" : `전체 댓글 보기 (${comments.length})`}
+              </button>
+            )}
           </div>
         )}
       </section>
